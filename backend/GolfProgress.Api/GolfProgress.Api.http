@@ -1,6 +1,32 @@
-@GolfProgress.Api_HostAddress = http://localhost:5283
+@host = http://localhost:5283
 
-GET {{GolfProgress.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register a new user
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "email": "test@golf.se",
+  "password": "Hemligt123"
+}
+
+### Login with existing user
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@golf.se",
+  "password": "Hemligt123"
+}
+
+### Login with invalid credentials
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@golf.se",
+  "password": "FelLosen123"
+}
+
+### Get current user
+GET {{host}}/api/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJnb2xmLXByb2dyZXNzLXdlYiIsImlzcyI6ImdvbGYtcHJvZ3Jlc3MtYXBpIiwiZXhwIjoxNzk3NTEyNTUyLCJzdWIiOiIxIiwiZW1haWwiOiJ0ZXN0QGdvbGYuc2UiLCJpYXQiOjE3OTc1MDg5NTIsIm5iZiI6MTc5NzUwODk1Mn0.h8ablm7wz8K2BGUFSOrIvLKtoNz7MmznV620JuCmxJ8
