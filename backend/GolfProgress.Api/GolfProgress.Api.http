@@ -29,4 +29,4 @@ Content-Type: application/json
 
 ### Get current user
 GET {{host}}/api/users/me
-Authorization: Bearer 
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJnb2xmLXByb2dyZXNzLXdlYiIsImlzcyI6ImdvbGYtcHJvZ3Jlc3MtYXBpIiwiZXhwIjoxNzk3NTEyNTUyLCJzdWIiOiIxIiwiZW1haWwiOiJ0ZXN0QGdvbGYuc2UiLCJpYXQiOjE3OTc1MDg5NTIsIm5iZiI6MTc5NzUwODk1Mn0.h8ablm7wz8K2BGUFSOrIvLKtoNz7MmznV620JuCmxJ8
