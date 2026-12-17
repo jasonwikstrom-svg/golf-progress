@@ -18,6 +18,8 @@ Content-Type: application/json
   "password": "Hemligt123"
 }
 
+> {% client.global.set("token", response.body.token); %}
+
 ### Login with invalid credentials
 POST {{host}}/api/auth/login
 Content-Type: application/json
@@ -29,4 +31,4 @@ Content-Type: application/json
 
 ### Get current user
 GET {{host}}/api/users/me
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJnb2xmLXByb2dyZXNzLXdlYiIsImlzcyI6ImdvbGYtcHJvZ3Jlc3MtYXBpIiwiZXhwIjoxNzk3NTEyNTUyLCJzdWIiOiIxIiwiZW1haWwiOiJ0ZXN0QGdvbGYuc2UiLCJpYXQiOjE3OTc1MDg5NTIsIm5iZiI6MTc5NzUwODk1Mn0.h8ablm7wz8K2BGUFSOrIvLKtoNz7MmznV620JuCmxJ8
+Authorization: Bearer {{token}}
