@@ -57,6 +57,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IRoundService, RoundService>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
