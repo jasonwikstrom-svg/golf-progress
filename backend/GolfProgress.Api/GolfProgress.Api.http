@@ -32,3 +32,33 @@ Content-Type: application/json
 ### Get current user
 GET {{host}}/api/users/me
 Authorization: Bearer {{token}}
+
+### Create a new round (9 holes)
+POST {{host}}/api/rounds
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "courseName": "Bro Hof",
+  "date": "2026-09-28",
+  "pars": [4, 3, 5, 4, 4, 3, 4, 5, 4]
+}
+
+### List my rounds
+GET {{host}}/api/rounds
+Authorization: Bearer {{token}}
+
+### Get a specific round by ID
+GET {{host}}/api/rounds/1
+Authorization: Bearer {{token}}
+
+### Wrong round ID (not found)
+POST {{host}}/api/rounds
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "courseName": "Test",
+  "date": "2026-09-28",
+  "pars": [4, 3, 5]
+}
