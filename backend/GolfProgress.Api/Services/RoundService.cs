@@ -56,6 +56,7 @@ public class RoundService(AppDbContext db) : IRoundService
     {
         var round = await db.Rounds
             .Include(r => r.Holes)
+            .ThenInclude(h => h.Shots)
             .SingleOrDefaultAsync(r => r.Id == roundId && r.UserId == userId);
 
         return round is null ? null : ToResponse(round);
@@ -65,7 +66,11 @@ public class RoundService(AppDbContext db) : IRoundService
     {
         var holes = round.Holes
             .OrderBy(h => h.HoleNumber)
-            .Select(h => new HoleResponse(h.Id, h.HoleNumber, h.Par))
+            .Select(h => new HoleResponse(
+                h.Id,
+                h.HoleNumber,
+                h.Par,
+                h.Shots.Count == 0 ? null : h.Shots.Count + h.Shots.Count(s => s.Penalty)))
             .ToList();
 
         return new RoundResponse(
