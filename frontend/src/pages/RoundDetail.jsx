@@ -25,13 +25,25 @@ export function RoundDetail() {
             <table>
                 <caption>Holes</caption>
                 <thead>
-                <tr><th scope="col">Hole</th><th scope="col">Par</th></tr>
+                <tr>
+                    <th scope="col">Hole</th>
+                    <th scope="col">Par</th>
+                    <th scope="col">Score</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
                 </thead>
                 <tbody>
                 {round.holes.map((hole) => (
                     <tr key={hole.id}>
                         <td>{hole.holeNumber}</td>
                         <td>{hole.par}</td>
+                        <td>{hole.score ?? '–'}</td>
+                        <td>
+                            <a href={`/rounds/${params.id}/holes/${hole.holeNumber}`}>
+                                {hole.score === null ? 'Log shots' : 'Edit'}
+                                <span class="visually-hidden"> hole {hole.holeNumber}</span>
+                            </a>
+                        </td>
                     </tr>
                 ))}
                 </tbody>

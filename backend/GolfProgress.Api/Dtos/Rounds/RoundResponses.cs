@@ -1,6 +1,6 @@
 namespace GolfProgress.Api.Dtos.Rounds;
 
-public record HoleResponse(int Id, int HoleNumber, int Par);
+public record HoleResponse(int Id, int HoleNumber, int Par, int? Score);
 
 public record RoundResponse(
     int Id,

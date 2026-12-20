@@ -5,6 +5,7 @@ import { Login } from './pages/Login';
 import { Rounds } from './pages/Rounds';
 import { NewRound } from './pages/NewRound';
 import { RoundDetail } from './pages/RoundDetail';
+import { HoleShots } from './pages/HoleShots.jsx';
 
 function RequireAuth({ children }) {
   const { route } = useLocation();
@@ -71,6 +72,7 @@ export function App() {
           <Route path="/rounds" component={RoundsPage} />
           <Route path="/rounds/new" component={NewRoundPage} />
           <Route path="/rounds/:id" component={RoundDetailPage} />
+          <Route path="/rounds/:id/holes/:holeNumber" component={withAuth(HoleShots)} />
           <Route default component={NotFound} />
         </Router>
       </LocationProvider>
