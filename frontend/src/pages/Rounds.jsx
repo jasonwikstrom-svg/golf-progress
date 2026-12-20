@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { api } from '../lib/api';
 
 export function Rounds() {
-    const [rounds, setRounds] = useState([null]);
+    const [rounds, setRounds] = useState(null);
     const [error, setError] = useState('');
     
     useEffect(() => {
@@ -13,7 +13,7 @@ export function Rounds() {
         <main class="container">
             <div class="page-header">
                 <h1>My rounds</h1>
-                <a class="button" href="/rounds/new">* New round</a>
+                <a class="button" href="/rounds/new">+ New round</a>
             </div>
 
             {error && <p role="alert" class="error">{error}</p>}
