@@ -1,104 +1,78 @@
-import { useState } from 'preact/hooks'
-import heroImg from './assets/hero.png'
-import preactLogo from './assets/preact.svg'
-import viteLogo from './assets/vite.svg'
-import './app.css'
+import { useEffect } from 'preact/hooks';
+import { LocationProvider, Router, Route, useLocation } from 'preact-iso';
+import { isLoggedIn, clearToken } from './lib/auth';
+import { Login } from './pages/Login';
+import { Rounds } from './pages/Rounds';
+import { NewRound } from './pages/NewRound';
+import { RoundDetail } from './pages/RoundDetail';
 
-export function App() {
-  const [count, setCount] = useState(0)
+function RequireAuth({ children }) {
+  const { route } = useLocation();
+  const loggedIn = isLoggedIn();
+
+  useEffect(() => {
+    if (!loggedIn) route('/login', true);
+  }, [loggedIn]);
+
+  return loggedIn ? children : null;
+}
+
+const withAuth = (Page) => (props) => (
+    <RequireAuth>
+      <Page {...props} />
+    </RequireAuth>
+);
+
+const RoundsPage = withAuth(Rounds);
+const NewRoundPage = withAuth(NewRound);
+const RoundDetailPage = withAuth(RoundDetail);
+
+function Home() {
+  const { route } = useLocation();
+  useEffect(() => {
+    route(isLoggedIn() ? '/rounds' : '/login', true);
+  }, []);
+  return null;
+}
+
+function NotFound() {
+  return (
+      <main class="container">
+        <h1>Page not found</h1>
+        <a href="/">Go to start</a>
+      </main>
+  );
+}
+
+function Header() {
+  const { route } = useLocation();
+  if (!isLoggedIn()) return null;
+
+  function logout() {
+    clearToken();
+    route('/login');
+  }
 
   return (
-    <>
-      <section id="center">
-        <div class="hero">
-          <img src={heroImg} class="base" width="170" height="179" alt="" />
-          <img src={preactLogo} class="framework" alt="Preact logo" />
-          <img src={viteLogo} class="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/app.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          class="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <header class="site-header">
+        <a href="/rounds" class="logo">Golf Progress</a>
+        <button type="button" class="link" onClick={logout}>Log out</button>
+      </header>
+  );
+}
 
-      <div class="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg class="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img class="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://preactjs.com/" target="_blank">
-                <img class="button-icon" src={preactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg class="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div class="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+export function App() {
+  return (
+      <LocationProvider>
+        <Header />
+        <Router>
+          <Route path="/" component={Home} />
+          <Route path="/login" component={Login} />
+          <Route path="/rounds" component={RoundsPage} />
+          <Route path="/rounds/new" component={NewRoundPage} />
+          <Route path="/rounds/:id" component={RoundDetailPage} />
+          <Route default component={NotFound} />
+        </Router>
+      </LocationProvider>
+  );
 }
