@@ -62,3 +62,43 @@ Content-Type: application/json
   "date": "2026-09-28",
   "pars": [4, 3, 5]
 }
+
+### Save shots on hole 1 (par 4: drive, approach, chip, 2 putts)
+PUT {{host}}/api/rounds/1/holes/1/shots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "shots": [
+    { "distanceToHoleM": 360, "lie": "Tee", "penalty": false },
+    { "distanceToHoleM": 140, "lie": "Fairway", "penalty": false },
+    { "distanceToHoleM": 15, "lie": "Rough", "penalty": false },
+    { "distanceToHoleM": 3, "lie": "Green", "penalty": false },
+    { "distanceToHoleM": 0.5, "lie": "Green", "penalty": false }
+  ]
+}
+
+### Get shots on hole 1
+GET {{host}}/api/rounds/1/holes/1/shots
+Authorization: Bearer {{token}}
+
+### Water on hole 2 (par 4): drive in water, drop, approach, 2 putts
+PUT {{host}}/api/rounds/1/holes/2/shots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "shots": [
+    { "distanceToHoleM": 350, "lie": "Tee", "penalty": false },
+    { "distanceToHoleM": 180, "lie": "Rough", "penalty": true },
+    { "distanceToHoleM": 6, "lie": "Green", "penalty": false },
+    { "distanceToHoleM": 1, "lie": "Green", "penalty": false }
+  ]
+}
+
+### First shot not from tee -> 400
+PUT {{host}}/api/rounds/1/holes/1/shots
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "shots": [ { "distanceToHoleM": 100, "lie": "Fairway", "penalty": false } ] }
