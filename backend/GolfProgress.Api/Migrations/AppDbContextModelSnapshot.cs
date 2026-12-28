@@ -30,8 +30,9 @@ namespace GolfProgress.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("DistanceM")
-                        .HasColumnType("integer");
+                    b.Property<decimal>("DistanceM")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("numeric(6,1)");
 
                     b.Property<decimal>("ExpectedStrokes")
                         .HasPrecision(5, 3)
@@ -50,6 +51,664 @@ namespace GolfProgress.Api.Migrations
                         .IsUnique();
 
                     b.ToTable("BenchmarkValues");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DistanceM = 91.4m,
+                            ExpectedStrokes = 2.92m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DistanceM = 137.2m,
+                            ExpectedStrokes = 2.98m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DistanceM = 160.0m,
+                            ExpectedStrokes = 3.04m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DistanceM = 182.9m,
+                            ExpectedStrokes = 3.12m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DistanceM = 274.3m,
+                            ExpectedStrokes = 3.71m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DistanceM = 320.0m,
+                            ExpectedStrokes = 3.89m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            DistanceM = 365.8m,
+                            ExpectedStrokes = 3.99m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            DistanceM = 411.5m,
+                            ExpectedStrokes = 4.13m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            DistanceM = 457.2m,
+                            ExpectedStrokes = 4.41m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            DistanceM = 502.9m,
+                            ExpectedStrokes = 4.70m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            DistanceM = 548.6m,
+                            ExpectedStrokes = 4.82m,
+                            HandicapLevel = 0,
+                            Lie = "Tee"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            DistanceM = 18.3m,
+                            ExpectedStrokes = 2.40m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            DistanceM = 18.3m,
+                            ExpectedStrokes = 2.59m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            DistanceM = 18.3m,
+                            ExpectedStrokes = 2.53m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            DistanceM = 18.3m,
+                            ExpectedStrokes = 3.51m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            DistanceM = 27.4m,
+                            ExpectedStrokes = 2.52m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            DistanceM = 27.4m,
+                            ExpectedStrokes = 2.70m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            DistanceM = 27.4m,
+                            ExpectedStrokes = 2.66m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            DistanceM = 27.4m,
+                            ExpectedStrokes = 3.57m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            DistanceM = 45.7m,
+                            ExpectedStrokes = 2.66m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            DistanceM = 45.7m,
+                            ExpectedStrokes = 2.87m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            DistanceM = 45.7m,
+                            ExpectedStrokes = 2.92m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            DistanceM = 45.7m,
+                            ExpectedStrokes = 3.79m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            DistanceM = 68.6m,
+                            ExpectedStrokes = 2.74m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            DistanceM = 68.6m,
+                            ExpectedStrokes = 2.95m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            DistanceM = 68.6m,
+                            ExpectedStrokes = 3.23m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            DistanceM = 68.6m,
+                            ExpectedStrokes = 3.84m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            DistanceM = 91.4m,
+                            ExpectedStrokes = 2.80m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            DistanceM = 91.4m,
+                            ExpectedStrokes = 3.02m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            DistanceM = 91.4m,
+                            ExpectedStrokes = 3.23m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            DistanceM = 91.4m,
+                            ExpectedStrokes = 3.80m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            DistanceM = 114.3m,
+                            ExpectedStrokes = 2.87m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            DistanceM = 114.3m,
+                            ExpectedStrokes = 3.10m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            DistanceM = 114.3m,
+                            ExpectedStrokes = 3.21m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            DistanceM = 114.3m,
+                            ExpectedStrokes = 3.78m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            DistanceM = 137.2m,
+                            ExpectedStrokes = 2.95m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            DistanceM = 137.2m,
+                            ExpectedStrokes = 3.19m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            DistanceM = 137.2m,
+                            ExpectedStrokes = 3.25m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            DistanceM = 137.2m,
+                            ExpectedStrokes = 3.80m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 40,
+                            DistanceM = 160.0m,
+                            ExpectedStrokes = 3.06m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            DistanceM = 160.0m,
+                            ExpectedStrokes = 3.29m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            DistanceM = 160.0m,
+                            ExpectedStrokes = 3.37m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            DistanceM = 160.0m,
+                            ExpectedStrokes = 3.82m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            DistanceM = 182.9m,
+                            ExpectedStrokes = 3.19m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 45,
+                            DistanceM = 182.9m,
+                            ExpectedStrokes = 3.42m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 46,
+                            DistanceM = 182.9m,
+                            ExpectedStrokes = 3.55m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 47,
+                            DistanceM = 182.9m,
+                            ExpectedStrokes = 3.87m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 48,
+                            DistanceM = 205.7m,
+                            ExpectedStrokes = 3.35m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 49,
+                            DistanceM = 205.7m,
+                            ExpectedStrokes = 3.56m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 50,
+                            DistanceM = 205.7m,
+                            ExpectedStrokes = 3.74m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            DistanceM = 205.7m,
+                            ExpectedStrokes = 3.93m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            DistanceM = 228.6m,
+                            ExpectedStrokes = 3.52m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            DistanceM = 228.6m,
+                            ExpectedStrokes = 3.69m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            DistanceM = 228.6m,
+                            ExpectedStrokes = 3.88m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 55,
+                            DistanceM = 228.6m,
+                            ExpectedStrokes = 4.00m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 56,
+                            DistanceM = 274.3m,
+                            ExpectedStrokes = 3.78m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 57,
+                            DistanceM = 274.3m,
+                            ExpectedStrokes = 3.90m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 58,
+                            DistanceM = 274.3m,
+                            ExpectedStrokes = 4.04m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 59,
+                            DistanceM = 274.3m,
+                            ExpectedStrokes = 4.20m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 60,
+                            DistanceM = 365.8m,
+                            ExpectedStrokes = 4.11m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            DistanceM = 365.8m,
+                            ExpectedStrokes = 4.30m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            DistanceM = 365.8m,
+                            ExpectedStrokes = 4.69m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            DistanceM = 365.8m,
+                            ExpectedStrokes = 4.75m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            DistanceM = 457.2m,
+                            ExpectedStrokes = 4.50m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 65,
+                            DistanceM = 457.2m,
+                            ExpectedStrokes = 4.77m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 66,
+                            DistanceM = 457.2m,
+                            ExpectedStrokes = 5.40m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 67,
+                            DistanceM = 457.2m,
+                            ExpectedStrokes = 5.22m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 68,
+                            DistanceM = 548.6m,
+                            ExpectedStrokes = 4.89m,
+                            HandicapLevel = 0,
+                            Lie = "Fairway"
+                        },
+                        new
+                        {
+                            Id = 69,
+                            DistanceM = 548.6m,
+                            ExpectedStrokes = 5.25m,
+                            HandicapLevel = 0,
+                            Lie = "Rough"
+                        },
+                        new
+                        {
+                            Id = 70,
+                            DistanceM = 548.6m,
+                            ExpectedStrokes = 6.10m,
+                            HandicapLevel = 0,
+                            Lie = "Sand"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            DistanceM = 548.6m,
+                            ExpectedStrokes = 5.70m,
+                            HandicapLevel = 0,
+                            Lie = "Recovery"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            DistanceM = 0.3m,
+                            ExpectedStrokes = 1.00m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            DistanceM = 0.9m,
+                            ExpectedStrokes = 1.04m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            DistanceM = 1.5m,
+                            ExpectedStrokes = 1.23m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 75,
+                            DistanceM = 2.4m,
+                            ExpectedStrokes = 1.50m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 76,
+                            DistanceM = 3.0m,
+                            ExpectedStrokes = 1.61m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 77,
+                            DistanceM = 4.6m,
+                            ExpectedStrokes = 1.78m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 78,
+                            DistanceM = 6.1m,
+                            ExpectedStrokes = 1.87m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 79,
+                            DistanceM = 9.1m,
+                            ExpectedStrokes = 1.98m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 80,
+                            DistanceM = 12.2m,
+                            ExpectedStrokes = 2.06m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            DistanceM = 18.3m,
+                            ExpectedStrokes = 2.20m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            DistanceM = 30.5m,
+                            ExpectedStrokes = 2.45m,
+                            HandicapLevel = 0,
+                            Lie = "Green"
+                        });
                 });
 
             modelBuilder.Entity("GolfProgress.Api.Models.Drill", b =>

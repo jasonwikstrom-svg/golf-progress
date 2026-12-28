@@ -102,3 +102,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 { "shots": [ { "distanceToHoleM": 100, "lie": "Fairway", "penalty": false } ] }
+
+### Strokes gained analysis for a round
+GET {{host}}/api/rounds/1/analysis
+Authorization: Bearer {{token}}
