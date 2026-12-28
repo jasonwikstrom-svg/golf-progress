@@ -25,6 +25,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Round>().Property(r => r.HandicapAtTime).HasPrecision(4, 1);
         modelBuilder.Entity<Shot>().Property(s => s.DistanceToHoleM).HasPrecision(6, 1);
         modelBuilder.Entity<BenchmarkValue>().Property(b => b.ExpectedStrokes).HasPrecision(5, 3);
+        modelBuilder.Entity<BenchmarkValue>().Property(b => b.DistanceM).HasPrecision(6, 1);
         
         // Set unique constraints
         modelBuilder.Entity<User>().HasIndex(u => u.Email).IsUnique();
@@ -32,5 +33,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Shot>().HasIndex(s => new { s.HoleId, s.ShotNumber }).IsUnique();
         modelBuilder.Entity<BenchmarkValue>()
             .HasIndex(b => new { b.HandicapLevel, b.Lie, b.DistanceM }).IsUnique();
+        
+        // Seed the PGA Tour baseline
+        modelBuilder.Entity<BenchmarkValue>().HasData(BenchmarkData.All());
     }
 }
