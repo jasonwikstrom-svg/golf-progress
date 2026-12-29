@@ -33,7 +33,7 @@ public class StrokesGainedService(AppDbContext db) : IStrokesGainedService
             .OrderBy(h => h.HoleNumber)
             .Select(h => h.Shots
                 .OrderBy(s => s.ShotNumber)
-                .Select(s => new SgShot(s.Category, s.Lie, s.DistanceToHoleM, s.Penalty))
+                .Select(s => new SgShot(s.Category, s.Lie, s.DistanceToHoleM, s.Penalty, h.HoleNumber, s.ShotNumber))
                 .ToList())
             .ToList();
 
@@ -59,6 +59,17 @@ public class StrokesGainedService(AppDbContext db) : IStrokesGainedService
             .Select(c => (Category?)c.Category)
             .FirstOrDefault();
 
+        var shots = result.Shots
+            .Select(s => new ShotAnalysis(
+                s.Shot.HoleNumber,
+                s.Shot.ShotNumber,
+                s.Shot.Lie,
+                s.Shot.DistanceM,
+                s.Shot.Category,
+                s.Shot.Penalty,
+                Math.Round(s.StrokesGained, 2)))
+            .ToList();
+
         return new RoundAnalysisResponse(
             round.Id,
             round.CourseName,
@@ -68,6 +79,7 @@ public class StrokesGainedService(AppDbContext db) : IStrokesGainedService
             round.Holes.Count,
             Math.Round(result.Total, 2),
             categories,
-            weakest);
+            weakest,
+            shots);
     }
 }
