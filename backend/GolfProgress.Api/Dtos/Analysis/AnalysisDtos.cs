@@ -4,6 +4,15 @@ namespace GolfProgress.Api.Dtos.Analysis;
 
 public record CategoryResult(Category Category, decimal StrokesGained, int Shots);
 
+public record ShotAnalysis(
+    int HoleNumber,
+    int ShotNumber,
+    Lie Lie,
+    decimal DistanceM,
+    Category Category,
+    bool Penalty,
+    decimal StrokesGained);
+
 public record RoundAnalysisResponse(
     int RoundId,
     string CourseName,
@@ -13,4 +22,5 @@ public record RoundAnalysisResponse(
     int HoleCount,
     decimal Total,
     List<CategoryResult> Categories,
-    Category? Weakest);
+    Category? Weakest,
+    List<ShotAnalysis> Shots);
