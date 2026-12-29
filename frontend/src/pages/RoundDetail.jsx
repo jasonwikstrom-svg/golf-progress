@@ -22,6 +22,8 @@ export function RoundDetail() {
                 {round.date} · {round.holes.length} holes · par {round.totalPar} · handicap {round.handicapAtTime}
             </p>
 
+            <a class="button" href={`/rounds/${params.id}/analysis`}>View analysis</a>
+
             <table>
                 <caption>Holes</caption>
                 <thead>

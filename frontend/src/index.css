@@ -229,3 +229,108 @@ th, td {
   clip: rect(0 0 0 0); 
   white-space: nowrap;
 }
+
+.card { 
+  background: #fff; 
+  border: 1px solid #DCD8CC; 
+  border-radius: 12px; 
+  padding: 1.25rem; 
+  margin: 1.5rem 0; 
+}
+
+.sg-gain { 
+  color: #1F6F43; 
+}
+
+.sg-loss { 
+  color: #C2410C; 
+}
+
+.sg-total {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  background: #F5F4F0; 
+  border-radius: 8px; 
+  padding: 0.75rem 1rem; 
+  margin: 1rem 0;
+}
+
+.sg-total strong { 
+  font-size: 1.75rem; 
+}
+
+.sg-bars { 
+  list-style: none; 
+  padding: 0; 
+  margin: 0; 
+  display: grid; 
+  gap: 0.75rem; 
+}
+
+.sg-row { 
+  display: grid; 
+  grid-template-columns: 7rem 1fr 4rem; 
+  align-items: center; 
+  gap: 0.75rem; 
+}
+
+.sg-label { 
+  font-weight: 600; 
+}
+
+.sg-track { 
+  position: relative; 
+  height: 1rem; 
+}
+
+.sg-track::before { /* zero line */
+  content: ""; 
+  position: absolute; 
+  left: 50%; 
+  top: -0.25rem; 
+  bottom: -0.25rem;
+  border-left: 1px solid #5B6B66;
+}
+
+.sg-bar { 
+  position: absolute; 
+  top: 0; height: 100%; 
+  border-radius: 3px; 
+}
+
+.sg-bar-gain { 
+  background: #1F6F43; 
+}
+
+.sg-bar-loss { 
+  background: #C2410C; 
+}
+
+.sg-value { 
+  text-align: right; 
+  font-weight: 600; 
+  font-variant-numeric: tabular-nums; 
+}
+
+.shots-table { 
+  margin-top: 0.75rem; 
+}
+
+.tabulator .sg-loss { 
+  color: #C2410C; 
+  font-weight: 600; 
+}
+
+.tabulator .sg-gain { 
+  color: #1F6F43; 
+  font-weight: 600; 
+}
+
+.card h2 { 
+  margin: 0; 
+}
+
+.card h2 + .muted { 
+  margin: 0.25rem 0 0; 
+}
